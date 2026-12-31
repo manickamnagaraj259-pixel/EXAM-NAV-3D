@@ -7,3 +7,4 @@ pypdf==5.1.0
 requests==2.32.3
 python-dotenv==1.0.1
 google-auth==2.36.0
+gunicorn==23.0.0
