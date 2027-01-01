@@ -49,14 +49,18 @@ def create_app() -> Flask:
 
     CORS(
     app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                "http://localhost:5175",
+                "http://127.0.0.1:5175",
+                "https://exam-nav-3d.onrender.com",
+            ]
+        }
+    },
     supports_credentials=True,
-    origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5175",
-        "http://127.0.0.1:5175",
-        "https://exam-nav-3d.onrender.com",
-    ],
 )
 
     db.init_app(app)
