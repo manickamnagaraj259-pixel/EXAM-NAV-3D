@@ -48,20 +48,20 @@ def create_app() -> Flask:
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
     CORS(
-    app,
-    resources={
-        r"/api/*": {
-            "origins": [
-                "http://localhost:5173",
-                "http://127.0.0.1:5173",
-                "http://localhost:5175",
-                "http://127.0.0.1:5175",
-                "https://exam-nav-3d.onrender.com",
-            ]
-        }
-    },
-    supports_credentials=True,
-)
+        app,
+        resources={
+            r"/api/*": {
+                "origins": [
+                    "http://localhost:5173",
+                    "http://127.0.0.1:5173",
+                    "http://localhost:5175",
+                    "http://127.0.0.1:5175",
+                    "https://exam-nav-3d.onrender.com",
+                ]
+            }
+        },
+        supports_credentials=True,
+    )
 
     db.init_app(app)
     login_manager.init_app(app)
@@ -85,6 +85,10 @@ def create_app() -> Flask:
     app.register_blueprint(admin_bp)
     app.register_blueprint(campus_bp)
     app.register_blueprint(whatsapp_bp)
+
+    @app.get("/")
+    def index():
+        return jsonify({"status": "ok", "service": "Rathinam Exam Nav 3D API"})
 
     @app.get("/api/health")
     def health():
