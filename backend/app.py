@@ -55,6 +55,17 @@ def create_app() -> Flask:
             "http://127.0.0.1:5173",
             "http://localhost:5175",
             "http://127.0.0.1:5175",
+            CORS(
+    app,
+    supports_credentials=True,
+    origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:5175",
+        "http://127.0.0.1:5175",
+        "https://exam-nav-3d.onrender.com",
+    ],
+)
         ],
     )
 
