@@ -1,4 +1,5 @@
-const API_BASE = "/api";
+const API_BASE =
+  "https://exam-nav-31d-backend.onrender.com/api";
 
 async function request(path, options = {}) {
   const isFormData = options.body instanceof FormData;
@@ -7,9 +8,9 @@ async function request(path, options = {}) {
     headers: isFormData
       ? options.headers
       : {
-          "Content-Type": "application/json",
-          ...(options.headers || {}),
-        },
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      },
     ...options,
   });
 
