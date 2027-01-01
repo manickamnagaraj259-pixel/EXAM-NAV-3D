@@ -48,14 +48,6 @@ def create_app() -> Flask:
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
     CORS(
-        app,
-        supports_credentials=True,
-        origins=[
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-            "http://localhost:5175",
-            "http://127.0.0.1:5175",
-            CORS(
     app,
     supports_credentials=True,
     origins=[
@@ -66,8 +58,6 @@ def create_app() -> Flask:
         "https://exam-nav-3d.onrender.com",
     ],
 )
-        ],
-    )
 
     db.init_app(app)
     login_manager.init_app(app)
